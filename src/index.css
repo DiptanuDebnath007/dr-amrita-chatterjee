@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-ivory: #FAF6F1;
+  --bg-blush: #F7ECE9;
+  --bg-stone: #EDE5DC;
+  --accent-burgundy: #6D1D34;
+  --accent-burgundy-deep: #541427;
+  --accent-amber: #C88A2E;
+  --accent-amber-ink: #875A18;
+  --ink-primary: #1F1816;
+  --ink-secondary: #5C514E;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* WCAG 2.1 AA high-visibility keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid var(--accent-burgundy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Tactile fine-art paper grain (subtle, static, GPU-safe) */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Refined editorial hairline divider */
+.hairline-stone {
+  border-color: var(--bg-stone);
+}
+
+/* Masked split-line reveal container */
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+/* 3D card perspective utilities (strictly transform/opacity) */
+.card-perspective {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Custom warm minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CCC0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B9A798;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Subtle GPU-composited warm organic ambient drifts behind frosted glass */
+@keyframes ambientDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2.5vw, 3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes ambientDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3vw, -2.5vh, 0) scale(1.05);
+  }
+}
+
+@keyframes ambientDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-2vw, -3vh, 0) scale(1.07);
+  }
+}
+
+.ambient-drift-a {
+  animation: ambientDriftA 22s ease-in-out infinite;
+}
+
+.ambient-drift-b {
+  animation: ambientDriftB 26s ease-in-out infinite;
+}
+
+.ambient-drift-c {
+  animation: ambientDriftC 24s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
